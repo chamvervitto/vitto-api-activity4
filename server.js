@@ -18,10 +18,12 @@ const BASE_URI = process.env.BASE_URI || '/api/v1';
 
 // Import Routes
 const apiRoutes = require('./src/routes/apiRoutes');
+const authRoutes = require('./src/routes/authRoutes');
 
 // Tell the app to use them
 // All URLs will start with /api/v1 (from your .env file)
 app.use(process.env.BASE_URI, apiRoutes);
+app.use(`${process.env.BASE_URI}/auth`, authRoutes);
 
 // Connect to Database and start server
 const startServer = async () => {
